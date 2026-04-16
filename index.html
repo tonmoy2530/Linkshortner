@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Video Downloader</title>
+    <style>
+        body { margin:0; padding:0; font-family:Arial, sans-serif; background:#f2f4f7; text-align:center; }
+        .box { width:90%; max-width:420px; background:white; padding:25px; border-radius:15px; margin:40px auto; box-shadow:0 10px 25px rgba(0,0,0,0.1); }
+        h1 { font-size:24px; margin-bottom:20px; }
+        .info { background:#f7f7f7; padding:15px; border-radius:10px; border:1px dashed #aaa; margin-bottom:20px; font-size: 14px; }
+        
+        /* Banner Image Style */
+        .banner-img { width:100%; border-radius:10px; margin-bottom:15px; display: block; }
+
+        .btn { width:100%; padding:16px; font-size:18px; border:none; border-radius:10px; color:white; cursor:pointer; margin-top:10px; font-weight: bold; transition: 0.3s; }
+        .download { background:#28a745; }
+        .download4k { background:#dc3545; }
+        .telegram { background:#0088cc; }
+        
+        /* Age Popup Styling */
+        #ageOverlay { display:none; position:fixed; top:0; left:0; width:100%; height:100%; background:rgba(0,0,0,0.7); z-index:1000; align-items:center; justify-content:center; }
+        .popup { background:white; width:85%; max-width:350px; padding:30px; border-radius:20px; text-align:center; box-shadow: 0 5px 15px rgba(0,0,0,0.3); }
+        .popup h2 { font-size: 20px; margin-bottom: 20px; color: #333; }
+        .pop-btn { width:100%; padding:15px; margin:10px 0; border:none; border-radius:10px; font-size:16px; cursor:pointer; font-weight:bold; }
+        .yes-btn { background:#ff4757; color:white; }
+        .no-btn { background:#e0e0e0; color:#333; }
+
+        /* Admin Panel */
+        #admin { display:none; margin-top:40px; }
+        input { width:100%; padding:12px; margin:10px 0; border-radius:8px; border:1px solid #ccc; box-sizing: border-box; }
+        .linkbox { background:#eee; padding:10px; margin-top:10px; word-break:break-all; display:none; border-radius: 5px; }
+        .copyBtn { background:#444; margin-top:10px; }
+    </style>
+</head>
+<body>
+
+<div id="ageOverlay">
+    <div class="popup">
+        <h2>⚠️ সতর্কবার্তা</h2>
+        <p>আপনার বয়স কি ১৮ বছরের উপরে?</p>
+        <button class="pop-btn yes-btn" onclick="handleAge('yes')">হ্যাঁ, আমি ১৮+</button>
+        <button class="pop-btn no-btn" onclick="handleAge('no')">না, আমি ১৮ এর নিচে</button>
+    </div>
+</div>
+
+<div class="box">
+    <h1 id="title">Special Video</h1>
+    <div class="info">ভিডিও ডাউনলোড করতে নিচের বাটনে ক্লিক করুন।</div>
+
+    <img src="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEjtFP8h0PJcHTC3hJmNA3k217UNMbBjGSmdNjhBeZe8qOcVE1aWwuMqVuxzB535o_ovJOG-zO8eVSRcGvOuL87KZ5_IHdW6xYPC5Q7-18LHKWfkwkeoEvomaM103Db_Z5ihmXzfyduR8ymbp9XmvZM0x11cvEJWdCPOMC_UwnCD2cItl6d6vJ39MA8CdmY/s1280/1000069174.jpg" alt="Video Thumbnail" class="banner-img">
+
+    <button class="btn download" id="btnDl" onclick="processClick('dl')">Download</button>
+    <button class="btn download4k" id="btn4k" onclick="processClick('4k')">Download 4K</button>
+    <button class="btn telegram" onclick="window.open('https://omg10.com/4/10784053','_blank')">Telegram Channel</button>
+
+    <div id="timerDisplay" style="display:none; color:red; font-weight:bold; margin-top:15px; font-size:18px;"></div>
+</div>
+
+<div class="box" id="admin">
+    <h2>Admin Panel</h2>
+    <input id="name" placeholder="Video Title">
+    <input id="link" placeholder="Download Link">
+    <button class="btn" style="background:#28a745" onclick="generate()">Generate Link</button>
+    <div class="linkbox" id="result"></div>
+    <button class="btn copyBtn" id="copyBtn" onclick="copyLink()" style="display:none">Copy Link</button>
+</div>
+
+<script>
+    const urlParams = new URLSearchParams(window.location.search);
+    const m = urlParams.get("m");
+    const t = urlParams.get("t");
+    if(t) document.getElementById("title").innerText = decodeURIComponent(t);
+
+    let clicks = { dl: 0, "4k": 0, yes: 0, no: 0 };
+    let isVerified = false;
+
+    setTimeout(() => {
+        document.getElementById("ageOverlay").style.display = "flex";
+    }, 1500);
+
+    function handleAge(type) {
+        if (type === 'yes') {
+            clicks.yes++;
+            if (clicks.yes === 1) {
+                window.open("https://omg10.com/4/10879350", "_blank");
+            } else {
+                closePopup();
+            }
+        } else {
+            clicks.no++;
+            if (clicks.no === 1) {
+                window.open("https://omg10.com/4/10784053", "_blank");
+            } else {
+                closePopup();
+            }
+        }
+    }
+
+    function closePopup() {
+        document.getElementById("ageOverlay").style.display = "none";
+        isVerified = true;
+    }
+
+    function processClick(type) {
+        if(!isVerified) {
+            alert("আগে বয়স যাচাই করুন!");
+            return;
+        }
+        clicks[type]++;
+        if (type === 'dl') {
+            if (clicks.dl === 1) window.open("https://omg10.com/4/10879342", "_blank");
+            else if (clicks.dl === 2) window.open("https://omg10.com/4/10744622", "_blank");
+            else startTimer('btnDl');
+        } 
+        else if (type === '4k') {
+            if (clicks['4k'] === 1) window.open("https://omg10.com/4/10879343", "_blank");
+            else if (clicks['4k'] === 2) window.open("https://omg10.com/4/10879348", "_blank");
+            else startTimer('btn4k');
+        }
+    }
+
+    function startTimer(btnId) {
+        const btn = document.getElementById(btnId);
+        const timerDisp = document.getElementById("timerDisplay");
+        btn.disabled = true;
+        btn.style.opacity = "0.5";
+        timerDisp.style.display = "block";
+        let timeLeft = 10;
+        timerDisp.innerText = "Wait " + timeLeft + "s";
+        let countdown = setInterval(() => {
+            timeLeft--;
+            timerDisp.innerText = "Wait " + timeLeft + "s";
+            if (timeLeft <= 0) {
+                clearInterval(countdown);
+                timerDisp.innerText = "Ready!";
+                btn.disabled = false;
+                btn.style.opacity = "1";
+                btn.innerText = "Download Now";
+                btn.style.background = "#218838";
+                btn.onclick = function() {
+                    if(m) window.location.href = atob(m);
+                    else alert("লিংক পাওয়া যায়নি!");
+                };
+            }
+        }, 1000);
+    }
+
+    function generate(){
+        let title = document.getElementById("name").value;
+        let link = document.getElementById("link").value;
+        let base = window.location.origin + window.location.pathname;
+        let final = base + "?m=" + btoa(link) + "&t=" + encodeURIComponent(title);
+        let r = document.getElementById("result");
+        r.style.display = "block";
+        r.innerText = final;
+        document.getElementById("copyBtn").style.display = "block";
+    }
+
+    function copyLink(){
+        let text = document.getElementById("result").innerText;
+        navigator.clipboard.writeText(text);
+        alert("Link Copied");
+    }
+
+    let tapCount = 0;
+    document.body.addEventListener("click", function(e){
+        if(e.clientX < 80 && e.clientY < 80){
+            tapCount++;
+            if(tapCount == 10){
+                if(confirm("Open Admin Panel?")){
+                    document.getElementById("admin").style.display = "block";
+                    window.scrollTo(0, document.body.scrollHeight);
+                }
+                tapCount = 0;
+            }
+        }
+    });
+</script>
+</body>
+</html>
